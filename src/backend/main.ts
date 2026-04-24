@@ -158,6 +158,7 @@ import {
 import { supportedLanguages } from 'common/languages'
 import MigrationSystem from './migration'
 import { getAchievements as getAchievementsGOG } from './storeManagers/gog/games'
+import { startDeckyBridgeServer, stopDeckyBridgeServer } from './decky_bridge/server'
 
 if (isLinux) app.commandLine?.appendSwitch('--gtk-version', '3')
 
@@ -323,6 +324,10 @@ if (!gotTheLock) {
   console.log('Heroic is already running, quitting this instance')
   app.quit()
 } else {
+  app.on('before-quit', () => {
+    stopDeckyBridgeServer()
+  })
+
   app.on('second-instance', (event, argv) => {
     // Someone tried to run a second instance, we should focus our window.
     const mainWindow = getMainWindow()
@@ -338,6 +343,7 @@ if (!gotTheLock) {
     initOnlineMonitor()
     initStoreManagers()
     initImagesCache()
+    startDeckyBridgeServer()
 
     // Add User-Agent Client hints to behave like Windows
     if (process.argv.includes('--spoof-windows')) {
