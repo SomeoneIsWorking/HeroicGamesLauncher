@@ -1,7 +1,10 @@
 export type ControllerLayout = 'ps' | 'xbox' | 'nintendo' | 'steam-deck'
 
 // Standard gamepad button indices (Chromium "standard" mapping).
+export const BTN_A = 0
 export const BTN_BACK = 1
+export const BTN_X = 2
+export const BTN_Y = 3
 export const BTN_L1 = 4
 export const BTN_R1 = 5
 export const BTN_R2 = 7

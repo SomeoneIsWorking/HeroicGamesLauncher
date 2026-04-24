@@ -226,7 +226,8 @@
             "hintSuffix": "for 3s to cancel"
         },
         "card": {
-            "needsUpdate": "Needs update"
+            "needsUpdate": "Needs update",
+            "notInstalled": "Install"
         },
         "empty": "No installed games to show. Install something first.",
         "filter": {
@@ -236,15 +237,22 @@
         "games": "Installed games",
         "hints": {
             "change_store": "Change store",
+            "install": "Install",
             "launch": "Launch",
             "navigate": "Navigate",
             "quit": "Quit",
-            "sort": "Sort"
+            "sort": "Sort",
+            "uninstall": "Uninstall"
         },
         "launching": "Launching",
         "loading": "Loading your library…",
         "quit": "Quit Console",
         "quitApp": "Quit App",
+        "search": {
+            "placeholder": "Search…"
+        },
+        "showAll": "All Games",
+        "showInstalled": "Installed",
         "sort": "Sort",
         "update": {
             "body": "This game has an update available. Please leave Console Mode and update the game before launching.",

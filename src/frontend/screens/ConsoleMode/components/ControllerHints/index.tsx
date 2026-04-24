@@ -3,16 +3,34 @@ import { useTranslation } from 'react-i18next'
 import type { ControllerLayout } from '../../controller'
 
 export default function ControllerHints({
-  layout
+  layout,
+  focusedGameInstalled,
+  menuOpen
 }: {
   layout: ControllerLayout
+  focusedGameInstalled?: boolean
+  menuOpen?: boolean
 }) {
   const { t } = useTranslation()
   return (
     <div className={`consoleControllerHints ${layout}`}>
       <div className="hint">
         <i className="buttonImage main-action" />
-        {t('console.hints.launch', 'Launch')}
+        {focusedGameInstalled === false
+          ? t('console.hints.install', 'Install')
+          : t('console.hints.launch', 'Launch')}
+      </div>
+      <div className="hint">
+        <i className="buttonImage action-y" />
+        {focusedGameInstalled === false
+          ? t('console.hints.install', 'Install')
+          : t('console.hints.uninstall', 'Uninstall')}
+      </div>
+      <div className="hint">
+        <i className="buttonImage action-x" />
+        {menuOpen
+          ? t('console.hints.closeMenu', 'Close menu')
+          : t('console.hints.openMenu', 'Open menu')}
       </div>
       <div className="hint">
         <i className="buttonImage back" />
